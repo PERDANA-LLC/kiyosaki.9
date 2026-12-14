@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Chase Money. Build the Machine That Produces It | John D. Rockefeller</title>
+  <style>
+    :root {
+      --bg-abyss: #020714;
+      --bg-navy: #06142e;
+      --bg-card: rgba(10, 26, 56, 0.74);
+      --bg-card-hover: rgba(14, 35, 74, 0.9);
+      --border-subtle: rgba(96, 165, 250, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.45);
+      --text-primary: #ecf3ff;
+      --text-body: #cce0fa;
+      --text-muted: #8aa5ce;
+      --accent-sky: #38bdf8;
+      --accent-blue: #60a5fa;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --shadow-glow: 0 22px 60px rgba(1, 8, 24, 0.68), 0 0 42px rgba(56, 189, 248, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --body-size: 1.0625rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-abyss);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.72;
+      background:
+        radial-gradient(ellipse 80% 50% at 14% -8%, rgba(37, 99, 235, 0.3), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 10%, rgba(14, 165, 233, 0.2), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 50% 100%, rgba(30, 58, 138, 0.36), transparent 70%),
+        linear-gradient(165deg, #020614 0%, #06142e 38%, #0a1f45 72%, #030a1c 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 34, 68, 0.72);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #818cf8);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      transition: width 0.08s linear;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 3px;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(4, 12, 30, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      flex-shrink: 0;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: rgba(8, 22, 50, 0.88);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.85rem;
+      width: 225px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, width 0.25s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      width: 260px;
+    }
+
+    .btn-pill {
+      background: rgba(14, 36, 76, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-pill:hover,
+    .btn-pill.active {
+      border-color: var(--border-bright);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.48), rgba(14, 165, 233, 0.34));
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 2.65rem 2.4rem;
+      background: linear-gradient(135deg, rgba(16, 44, 94, 0.88) 0%, rgba(7, 21, 48, 0.94) 58%, rgba(12, 34, 74, 0.86) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.26);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.22), transparent 46%);
+      pointer-events: none;
+    }
+
+    .meta-row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      color: #bfe0ff;
+    }
+
+    .badge-muted {
+      background: rgba(15, 34, 68, 0.68);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 15%, #b8dcff 65%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      max-width: 72ch;
+      color: var(--text-body);
+      font-size: 1.07rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .pillar-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .pillar-box {
+      padding: 1.1rem 1.2rem;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(7, 20, 46, 0.86), rgba(13, 36, 78, 0.65));
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+    }
+
+    .pillar-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent-sky);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pillar-title {
+      margin-top: 0.28rem;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pillar-desc {
+      margin-top: 0.25rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .workspace.focus-mode {
+      grid-template-columns: minmax(0, 840px);
+      justify-content: center;
+    }
+
+    .workspace.focus-mode .sidebar {
+      display: none;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding: 1.25rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-sky);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.38rem 0.62rem;
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.32;
+      border-left: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+      background: rgba(37, 99, 235, 0.18);
+    }
+
+    .toc-link.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.34), rgba(56, 189, 248, 0.1));
+      border-left-color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    .toc-time {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .sidebar-source {
+      margin-top: 1.05rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-source a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .sidebar-source a:hover {
+      text-decoration: underline;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .filter-chip {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 22, 48, 0.82);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      color: #ffffff;
+      border-color: var(--border-bright);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: rgba(125, 211, 252, 0.52);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Article Column */
+    .article-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .section-card {
+      border-radius: 20px;
+      padding: 1.9rem 2.05rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 35px rgba(2, 8, 24, 0.44);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      scroll-margin-top: 84px;
+    }
+
+    .section-card:hover {
+      border-color: rgba(96, 165, 250, 0.34);
+      background: var(--bg-card-hover);
+    }
+
+    .section-card.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(103, 169, 255, 0.14);
+    }
+
+    .section-heading-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.32rem;
+      font-weight: 750;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .timestamp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--accent-sky);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .timestamp-pill:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.92rem;
+      max-width: 72ch;
+    }
+
+    .point-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: var(--body-size);
+      color: var(--text-body);
+    }
+
+    .point-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-blue));
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+    }
+
+    .point-list strong {
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .inline-ts {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      text-decoration: none;
+      padding: 0.05rem 0.44rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      vertical-align: baseline;
+      transition: all 0.16s ease;
+    }
+
+    .inline-ts:hover {
+      background: rgba(56, 189, 248, 0.26);
+      color: #ffffff;
+    }
+
+    /* Interactive Tools */
+    .tool-panel {
+      margin-top: 1.35rem;
+      padding: 1.35rem;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(6, 19, 44, 0.92), rgba(12, 34, 74, 0.76));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .tool-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .cycle-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .cycle-btn {
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 22, 48, 0.86);
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cycle-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #ffffff;
+      margin-bottom: 0.15rem;
+    }
+
+    .cycle-btn span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-sky);
+    }
+
+    .cycle-btn.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(14, 165, 233, 0.28));
+      border-color: var(--border-bright);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.18);
+    }
+
+    .cycle-detail {
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(4, 13, 32, 0.86);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      color: var(--text-body);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(6, 18, 42, 0.76);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+
+    .audit-item:hover {
+      border-color: var(--border-bright);
+    }
+
+    .audit-item input[type="checkbox"] {
+      margin-top: 0.26rem;
+      accent-color: var(--accent-sky);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .audit-item span {
+      font-size: 0.91rem;
+      color: var(--text-body);
+    }
+
+    .audit-summary {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(4, 13, 32, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .audit-score {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-sky);
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 2.5rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-bright);
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .hero-card {
+        padding: 1.8rem 1.35rem;
+      }
+      .section-card {
+        padding: 1.5rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Build the Machine · Playbook</span>
+      </a>
+      <div class="topbar-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Filter topics (e.g. leverage, asset, churn)..."
+          aria-label="Filter sections"
+        />
+        <button type="button" class="btn-pill" id="fontDownBtn" title="Decrease text size">A-</button>
+        <button type="button" class="btn-pill" id="fontUpBtn" title="Increase text size">A+</button>
+        <button type="button" class="btn-pill" id="focusBtn" title="Toggle distraction-free reading">Focus Mode</button>
+        <a
+          class="btn-pill"
+          href="https://www.youtube.com/watch?v=xHTaEFS2WjY"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Watch Source ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <div class="meta-row">
+        <span class="badge">Business / Entrepreneurship</span>
+        <span class="badge badge-muted">Created Dec 13, 2026</span>
+        <span class="badge badge-muted">14 Chapters · 55-Minute Framework</span>
+      </div>
+      <h1>Don't Chase Money. Build the Machine That Produces It | John D. Rockefeller</h1>
+      <p class="hero-subtitle">
+        A structured 14-part guide on moving from time-bound labor to repeatable systems, productive assets, operational leverage, loyal customer relationships, and owner independence.
+      </p>
+
+      <div class="pillar-grid">
+        <div class="pillar-box">
+          <div class="pillar-kicker">Part 1 · Ch 1–3</div>
+          <div class="pillar-title">Systems Over Labor</div>
+          <div class="pillar-desc">Separate income from personal hours through documented processes, templates, and repeatable steps.</div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-kicker">Part 2 · Ch 4–7</div>
+          <div class="pillar-title">Assets &amp; Reinvestment</div>
+          <div class="pillar-desc">Optimize current resources before spending, standardize before leveraging, and compound profits internally.</div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-kicker">Part 3 · Ch 8–10</div>
+          <div class="pillar-title">Resilience &amp; Autonomy</div>
+          <div class="pillar-desc">Build repeat customer trust, diversify channels, audit assumptions, and remove the owner bottleneck.</div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-kicker">Part 4 · Ch 11–14</div>
+          <div class="pillar-title">The Compounding Cycle</div>
+          <div class="pillar-desc">Measure progress by assets, repeatability, and efficiency so value keeps producing after initial effort.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace" id="workspace">
+    <aside class="sidebar" aria-label="Document Outline">
+      <div class="sidebar-title">Contents (14 Sections)</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link active" href="#sec-1"><span>1. Machine Mindset</span><span class="toc-time">00:00</span></a></li>
+        <li><a class="toc-link" href="#sec-2"><span>2. Time-Based Labor</span><span class="toc-time">03:58</span></a></li>
+        <li><a class="toc-link" href="#sec-3"><span>3. Repeatable Systems</span><span class="toc-time">09:26</span></a></li>
+        <li><a class="toc-link" href="#sec-4"><span>4. Assets vs Income</span><span class="toc-time">14:32</span></a></li>
+        <li><a class="toc-link" href="#sec-5"><span>5. Improve Resources</span><span class="toc-time">19:43</span></a></li>
+        <li><a class="toc-link" href="#sec-6"><span>6. Build Leverage</span><span class="toc-time">24:16</span></a></li>
+        <li><a class="toc-link" href="#sec-7"><span>7. Reinvest Operations</span><span class="toc-time">29:18</span></a></li>
+        <li><a class="toc-link" href="#sec-8"><span>8. Customer Relations</span><span class="toc-time">33:35</span></a></li>
+        <li><a class="toc-link" href="#sec-9"><span>9. Adaptable Machine</span><span class="toc-time">37:16</span></a></li>
+        <li><a class="toc-link" href="#sec-10"><span>10. Owner Independence</span><span class="toc-time">41:18</span></a></li>
+        <li><a class="toc-link" href="#sec-11"><span>11. Wealth Cycle</span><span class="toc-time">46:17</span></a></li>
+        <li><a class="toc-link" href="#sec-12"><span>12. Strategic Priorities</span><span class="toc-time">48:15</span></a></li>
+        <li><a class="toc-link" href="#sec-13"><span>13. Evaluate Progress</span><span class="toc-time">49:34</span></a></li>
+        <li><a class="toc-link" href="#sec-14"><span>14. Foundation</span><span class="toc-time">52:56</span></a></li>
+      </ul>
+
+      <div class="sidebar-source">
+        <strong>Source Material</strong><br />
+        Video: <a href="https://www.youtube.com/watch?v=xHTaEFS2WjY" target="_blank" rel="noopener noreferrer">YouTube Source ↗</a><br />
+        <span>Created Dec 13, 2026</span>
+      </div>
+    </aside>
+
+    <div class="article-column">
+      <div class="filter-bar" role="group" aria-label="Phase filter">
+        <button type="button" class="filter-chip active" data-phase="all">All Chapters (14)</button>
+        <button type="button" class="filter-chip" data-phase="foundation">1–3 · Mindset &amp; Systems</button>
+        <button type="button" class="filter-chip" data-phase="capital">4–7 · Assets &amp; Leverage</button>
+        <button type="button" class="filter-chip" data-phase="operations">8–10 · Customers &amp; Scale</button>
+        <button type="button" class="filter-chip" data-phase="compounding">11–14 · Cycle &amp; Audit</button>
+      </div>
+
+      <div class="empty-search" id="emptySearch">
+        No chapters matched your filter or search query. Clear the search box to show all 14 sections.
+      </div>
+
+      <!-- 1 -->
+      <article class="section-card" id="sec-1" data-phase="foundation">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">01</span>
+            <h2>The machine mindset</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=0s" target="_blank" rel="noopener noreferrer">▶ 00:00:00</a>
+        </div>
+        <ul class="point-list">
+          <li>Many people remain in a cycle of chasing money by working harder or seeking new opportunities, only to find that their income stops when their labor ceases <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=0s" target="_blank" rel="noopener noreferrer">00:00:00</a>.</li>
+          <li>A more effective approach involves shifting focus from immediate income to building systems, assets, or products that provide value and generate revenue repeatedly <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=34s" target="_blank" rel="noopener noreferrer">00:00:34</a>.</li>
+          <li>Money is a result of solving problems or satisfying demands; those who focus only on the visible rewards of others often fail to understand the underlying structures that produce that wealth <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=61s" target="_blank" rel="noopener noreferrer">00:01:01</a>.</li>
+          <li>John D. Rockefeller’s success was rooted in his ability to organize an industrial system—encompassing refining, transportation, and resource management—that prioritized efficiency and scale over individual transactions <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=153s" target="_blank" rel="noopener noreferrer">00:02:33</a>.</li>
+          <li>Building a "machine" does not require a massive corporation; it can begin with a small business, a skill, a product, or a process that creates value without requiring the creator to start from zero every day <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=202s" target="_blank" rel="noopener noreferrer">00:03:22</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 2 -->
+      <article class="section-card" id="sec-2" data-phase="foundation">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">02</span>
+            <h2>Transitioning from time-based labor</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=238s" target="_blank" rel="noopener noreferrer">▶ 00:03:58</a>
+        </div>
+        <ul class="point-list">
+          <li>Relying solely on selling personal time is a common starting point for developing skills and capital, but it becomes a limitation because income remains directly tied to hours worked <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=267s" target="_blank" rel="noopener noreferrer">00:04:27</a>.</li>
+          <li>While a skilled professional can increase their income by becoming faster or more experienced, they eventually hit a ceiling where they cannot increase output without sacrificing their health or personal life <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=324s" target="_blank" rel="noopener noreferrer">00:05:24</a>.</li>
+          <li>A more sustainable model involves documenting processes, creating templates, and building systems that allow a business to operate through structure rather than individual effort alone <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=371s" target="_blank" rel="noopener noreferrer">00:06:11</a>.</li>
+          <li>The goal is to gradually separate income from personal hours by asking whether tasks can be standardized, delegated, automated, or transformed into products that serve multiple customers <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=501s" target="_blank" rel="noopener noreferrer">00:08:21</a>.</li>
+          <li>While personal improvement is necessary, long-term financial change requires shifting focus from becoming a better worker to becoming a better builder of systems <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=544s" target="_blank" rel="noopener noreferrer">00:09:04</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 3 -->
+      <article class="section-card" id="sec-3" data-phase="foundation">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">03</span>
+            <h2>Building Repeatable Systems</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=566s" target="_blank" rel="noopener noreferrer">▶ 00:09:26</a>
+        </div>
+        <ul class="point-list">
+          <li>A business becomes more valuable and scalable when it implements systems—reliable sequences of actions—to solve problems consistently without reinventing processes <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=566s" target="_blank" rel="noopener noreferrer">00:09:26</a>.</li>
+          <li>Relying on memory or manual intervention creates confusion and limits growth as activity increases, whereas standardized systems allow for efficiency, error prevention, and coordination <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=624s" target="_blank" rel="noopener noreferrer">00:10:24</a>.</li>
+          <li>Effective systems are often invisible to the customer, focusing on checklists, documentation, and automated workflows that ensure reliability and build trust <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=726s" target="_blank" rel="noopener noreferrer">00:12:06</a>.</li>
+          <li>By documenting frequent tasks and creating repeatable processes, business owners reduce their personal dependence on daily operations and free up time for strategic decision-making <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=803s" target="_blank" rel="noopener noreferrer">00:13:23</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 4 -->
+      <article class="section-card" id="sec-4" data-phase="capital">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">04</span>
+            <h2>Creating Assets Versus Income</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=872s" target="_blank" rel="noopener noreferrer">▶ 00:14:32</a>
+        </div>
+        <ul class="point-list">
+          <li>Income is money earned from activity, while an asset is something owned or controlled that has the potential to produce future value <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=872s" target="_blank" rel="noopener noreferrer">00:14:32</a>.</li>
+          <li>Many individuals fall into a cycle of increasing their spending alongside their income, remaining financially fragile because they never build assets that function independently of their labor <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=920s" target="_blank" rel="noopener noreferrer">00:15:20</a>.</li>
+          <li>Building wealth involves reinvesting profits into the business—such as improving equipment, developing systems, and training staff—to increase the organization's productive capacity rather than consuming all earnings <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=977s" target="_blank" rel="noopener noreferrer">00:16:17</a>.</li>
+          <li>Not all potential assets are guaranteed to succeed; owners must evaluate what they build based on its ability to generate returns, its maintenance costs, and the conditions required for its success <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1100s" target="_blank" rel="noopener noreferrer">00:18:20</a>.</li>
+          <li>Shifting focus from immediate income to asset creation changes decision-making, prioritizing investments that strengthen future positioning over purchases that provide only temporary satisfaction <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1137s" target="_blank" rel="noopener noreferrer">00:18:57</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 5 -->
+      <article class="section-card" id="sec-5" data-phase="capital">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">05</span>
+            <h2>Improve existing resources</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1183s" target="_blank" rel="noopener noreferrer">▶ 00:19:43</a>
+        </div>
+        <ul class="point-list">
+          <li>Before increasing business spending, entrepreneurs should evaluate the efficiency of their current resources rather than assuming that more capital automatically yields better results <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1183s" target="_blank" rel="noopener noreferrer">00:19:43</a>.</li>
+          <li>A business may suffer from an efficiency problem rather than a resource problem, meaning that analyzing processes—such as customer follow-ups, product profitability, and delivery times—can increase returns without requiring additional investment <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1211s" target="_blank" rel="noopener noreferrer">00:20:11</a>.</li>
+          <li>Financial health is distinct from sales volume; understanding operating expenses, inventory costs, and cash flow is essential to ensure that every dollar spent serves a clear purpose, such as improving operations or reducing risk <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1314s" target="_blank" rel="noopener noreferrer">00:21:54</a>.</li>
+          <li>Once a business machine is optimized and reliable, an owner can scale its size with greater confidence and long-term advantage <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1437s" target="_blank" rel="noopener noreferrer">00:23:57</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 6 -->
+      <article class="section-card" id="sec-6" data-phase="capital">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">06</span>
+            <h2>Build leverage</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1456s" target="_blank" rel="noopener noreferrer">▶ 00:24:16</a>
+        </div>
+        <ul class="point-list">
+          <li>Because individual effort and time are finite, growth eventually hits a ceiling unless an owner utilizes leverage—such as systems, technology, or teams—to produce results beyond personal capacity <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1456s" target="_blank" rel="noopener noreferrer">00:24:16</a>.</li>
+          <li>True leverage requires first clarifying and standardizing a process before attempting to multiply it; automating or hiring for a broken process only accelerates existing problems <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1570s" target="_blank" rel="noopener noreferrer">00:26:10</a>.</li>
+          <li>By creating templates, procedures, and reusable assets, an owner can transition from performing every task manually to designing and managing the systems that perform those tasks <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1604s" target="_blank" rel="noopener noreferrer">00:26:44</a>.</li>
+          <li>Knowledge and experience should be documented and turned into repeatable processes, allowing the organization to compound its efficiency and enabling the owner to focus on strategic growth <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1691s" target="_blank" rel="noopener noreferrer">00:28:11</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 7 -->
+      <article class="section-card" id="sec-7" data-phase="capital">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">07</span>
+            <h2>Reinvesting in Business Operations</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1758s" target="_blank" rel="noopener noreferrer">▶ 00:29:18</a>
+        </div>
+        <ul class="point-list">
+          <li>Business owners should prioritize reinvesting profits into their operations rather than immediately increasing personal spending or lifestyle <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1758s" target="_blank" rel="noopener noreferrer">00:29:18</a>.</li>
+          <li>Withdrawing excessive profits prevents a business from building reserves, upgrading equipment, or developing the capacity to handle difficult periods and new opportunities <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1827s" target="_blank" rel="noopener noreferrer">00:30:27</a>.</li>
+          <li>Intelligent reinvestment involves a deliberate allocation of funds toward training, improved operations, debt reduction, or cash reserves, rather than indiscriminate spending <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1911s" target="_blank" rel="noopener noreferrer">00:31:51</a>.</li>
+          <li>The goal of reinvestment is to create a compounding cycle where the business becomes more efficient and capable of generating greater value over time <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1895s" target="_blank" rel="noopener noreferrer">00:31:35</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 8 -->
+      <article class="section-card" id="sec-8" data-phase="operations">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">08</span>
+            <h2>Developing Sustainable Customer Relationships</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2015s" target="_blank" rel="noopener noreferrer">▶ 00:33:35</a>
+        </div>
+        <ul class="point-list">
+          <li>Relying solely on acquiring new customers creates a high-pressure environment where revenue is vulnerable to fluctuations in marketing effectiveness <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2015s" target="_blank" rel="noopener noreferrer">00:33:35</a>.</li>
+          <li>Businesses should transition from a one-time sales model to a system that fosters repeat purchases and long-term loyalty <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2052s" target="_blank" rel="noopener noreferrer">00:34:12</a>.</li>
+          <li>A customer-focused system includes gathering feedback, resolving complaints, remembering preferences, and providing ongoing value rather than treating the initial sale as the end of the relationship <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2129s" target="_blank" rel="noopener noreferrer">00:35:29</a>.</li>
+          <li>Building trust through a positive customer experience reduces uncertainty, encourages recommendations, and creates a more sustainable and profitable foundation than constant customer acquisition <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2163s" target="_blank" rel="noopener noreferrer">00:36:03</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 9 -->
+      <article class="section-card" id="sec-9" data-phase="operations">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">09</span>
+            <h2>Maintaining an Adaptable Business Machine</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2236s" target="_blank" rel="noopener noreferrer">▶ 00:37:16</a>
+        </div>
+        <ul class="point-list">
+          <li>Business systems must remain adaptable because market conditions, technology, customer expectations, and costs are subject to constant change <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2236s" target="_blank" rel="noopener noreferrer">00:37:16</a>.</li>
+          <li>Relying solely on past methods creates vulnerability, as businesses that fail to evolve when their strategies become outdated risk losing their competitive advantage <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2267s" target="_blank" rel="noopener noreferrer">00:37:47</a>.</li>
+          <li>A resilient system reduces dependency on single sources of revenue or traffic by diversifying channels, such as maintaining customer databases, partnerships, and organic traffic <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2345s" target="_blank" rel="noopener noreferrer">00:39:05</a>.</li>
+          <li>Business owners should regularly audit their assumptions, costs, and processes, treating the company like an engine that requires maintenance, upgrades, and the removal of obsolete parts rather than a total replacement <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2377s" target="_blank" rel="noopener noreferrer">00:39:37</a>.</li>
+          <li>The goal is to maintain the core value of the business while evolving methods, avoiding the extremes of chasing every trend or clinging rigidly to the past <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2413s" target="_blank" rel="noopener noreferrer">00:40:13</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 10 -->
+      <article class="section-card" id="sec-10" data-phase="operations">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">10</span>
+            <h2>Building for Operational Independence</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2478s" target="_blank" rel="noopener noreferrer">▶ 00:41:18</a>
+        </div>
+        <ul class="point-list">
+          <li>True business ownership involves transitioning from a role where the owner performs every task to building a system that functions without their constant, direct intervention <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2478s" target="_blank" rel="noopener noreferrer">00:41:18</a>.</li>
+          <li>Entrepreneurs who act as the sole manager, accountant, and problem-solver create a bottleneck that prevents them from focusing on strategic planning and growth <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2547s" target="_blank" rel="noopener noreferrer">00:42:27</a>.</li>
+          <li>To achieve independence, owners must document procedures, define responsibilities, establish decision-making limits, and train employees to handle common issues <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2593s" target="_blank" rel="noopener noreferrer">00:43:13</a>.</li>
+          <li>An effective organization integrates people, systems, and information so that the business remains resilient and functional even if individual employees leave or specific problems arise <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2649s" target="_blank" rel="noopener noreferrer">00:44:09</a>.</li>
+          <li>By delegating operational tasks, owners gain strategic time to focus on the future, though this requires a deep initial understanding of the business to ensure systems are built and managed correctly <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2690s" target="_blank" rel="noopener noreferrer">00:44:50</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 11 -->
+      <article class="section-card" id="sec-11" data-phase="compounding">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">11</span>
+            <h2>The Cycle of Wealth Creation</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2777s" target="_blank" rel="noopener noreferrer">▶ 00:46:17</a>
+        </div>
+        <ul class="point-list">
+          <li>Wealth creation is a continuous cycle that begins with personal effort to develop skills, solve problems, and understand market needs <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2777s" target="_blank" rel="noopener noreferrer">00:46:17</a>.</li>
+          <li>This effort is organized into repeatable systems that allow for serving more people without a proportional increase in personal workload <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2846s" target="_blank" rel="noopener noreferrer">00:47:26</a>.</li>
+          <li>Income generated from these systems is reinvested into assets, leverage, and organizational development, which in turn produces more value and strengthens the system <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2861s" target="_blank" rel="noopener noreferrer">00:47:41</a>.</li>
+          <li>Unlike chasing money, which requires constant searching, building a "machine" allows for cumulative growth based on previous efforts <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2881s" target="_blank" rel="noopener noreferrer">00:48:01</a>.</li>
+        </ul>
+
+        <div class="tool-panel" aria-label="Interactive Wealth Creation Flywheel">
+          <div class="tool-title">
+            <span>The 4-Stage Wealth Creation Cycle</span>
+            <span class="badge badge-muted">00:46:17 – 00:48:01</span>
+          </div>
+          <p class="tool-desc">Click each stage to trace how individual effort compounds into an independent wealth-producing machine.</p>
+          <div class="cycle-tabs">
+            <button type="button" class="cycle-btn active" data-step="0">
+              <span>Stage 01</span>
+              <strong>Personal Effort</strong>
+            </button>
+            <button type="button" class="cycle-btn" data-step="1">
+              <span>Stage 02</span>
+              <strong>Repeatable Systems</strong>
+            </button>
+            <button type="button" class="cycle-btn" data-step="2">
+              <span>Stage 03</span>
+              <strong>Reinvest &amp; Leverage</strong>
+            </button>
+            <button type="button" class="cycle-btn" data-step="3">
+              <span>Stage 04</span>
+              <strong>Cumulative Growth</strong>
+            </button>
+          </div>
+          <div class="cycle-detail" id="cycleDetail"></div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="section-card" id="sec-12" data-phase="compounding">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">12</span>
+            <h2>Shifting Strategic Priorities</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2895s" target="_blank" rel="noopener noreferrer">▶ 00:48:15</a>
+        </div>
+        <ul class="point-list">
+          <li>Building a productive system requires changing how resources are used and asking different questions, such as focusing on what can be built today to produce value tomorrow <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2895s" target="_blank" rel="noopener noreferrer">00:48:15</a>.</li>
+          <li>Decisions should prioritize improving processes, enhancing customer experiences, owning productive assets, and systemizing activities rather than performing them manually <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2921s" target="_blank" rel="noopener noreferrer">00:48:41</a>.</li>
+          <li>These shifts in perspective change how progress is measured and ultimately alter the structure of a business <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2961s" target="_blank" rel="noopener noreferrer">00:49:21</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 13 -->
+      <article class="section-card" id="sec-13" data-phase="compounding">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">13</span>
+            <h2>Evaluating Personal and Business Progress</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2974s" target="_blank" rel="noopener noreferrer">▶ 00:49:34</a>
+        </div>
+        <ul class="point-list">
+          <li>Individuals working for others should assess whether they are developing valuable skills, understanding industry mechanics, and building financial stability <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2981s" target="_blank" rel="noopener noreferrer">00:49:41</a>.</li>
+          <li>Business owners should evaluate if their operations are becoming more organized, repeatable, and less dependent on the owner's constant attention <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3013s" target="_blank" rel="noopener noreferrer">00:50:13</a>.</li>
+          <li>Wealth building should be measured by the accumulation of assets, skills, and systems rather than just current income levels <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3042s" target="_blank" rel="noopener noreferrer">00:50:42</a>.</li>
+          <li>Progress is better tracked by improvements in efficiency, process quality, and the ability to reuse assets rather than comparing current results to others <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3094s" target="_blank" rel="noopener noreferrer">00:51:34</a>.</li>
+        </ul>
+
+        <div class="tool-panel" aria-label="Machine Readiness Self-Audit">
+          <div class="tool-title">
+            <span>Machine Readiness Self-Audit</span>
+            <span class="badge badge-muted">Derived from Ch. 5–13</span>
+          </div>
+          <p class="tool-desc">Check the operational principles already active in your career or business.</p>
+          <div class="audit-list">
+            <label class="audit-item">
+              <input type="checkbox" class="audit-box" />
+              <span>Frequent tasks are documented in checklists, templates, or SOPs rather than kept in memory (Ch. 3).</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" class="audit-box" />
+              <span>Current workflows and unit profitability are optimized before adding new capital or headcount (Ch. 5–6).</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" class="audit-box" />
+              <span>Profits are deliberately reinvested into systems, training, reserves, or assets instead of lifestyle creep (Ch. 4 &amp; 7).</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" class="audit-box" />
+              <span>Revenue relies on repeat customer trust and diversified channels rather than one-off marketing spikes (Ch. 8–9).</span>
+            </label>
+            <label class="audit-item">
+              <input type="checkbox" class="audit-box" />
+              <span>Responsibilities and decision limits are clear enough that operations run without daily owner bottlenecks (Ch. 10 &amp; 13).</span>
+            </label>
+          </div>
+          <div class="audit-summary">
+            <span id="auditStatus">Check items above to evaluate how independently your system operates.</span>
+            <span class="audit-score" id="auditScore">0 / 5 Active</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="section-card" id="sec-14" data-phase="compounding">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">14</span>
+            <h2>Developing the Foundation</h2>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3176s" target="_blank" rel="noopener noreferrer">▶ 00:52:56</a>
+        </div>
+        <ul class="point-list">
+          <li>Many people focus on chasing immediate results like salaries or trends, while few examine the underlying source of income or whether a business can operate independently <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3181s" target="_blank" rel="noopener noreferrer">00:53:01</a>.</li>
+          <li>Developing a machine involves creating processes that attract customers, systems that deliver value, and structures that protect resources <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3278s" target="_blank" rel="noopener noreferrer">00:54:38</a>.</li>
+          <li>The ultimate goal is to create value that continues to exist after the original work is finished, allowing for growth that exceeds the capacity of a single individual <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3305s" target="_blank" rel="noopener noreferrer">00:55:05</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>Based directly on <em>"Don't Chase Money. Build the Machine That Produces It | John D. Rockefeller"</em> (Created Dec 13, 2026)</span>
+    <a href="https://www.youtube.com/watch?v=xHTaEFS2WjY" target="_blank" rel="noopener noreferrer">Original YouTube Video ↗</a>
+  </footer>
+
+  <script>
+    (function () {
+      const progressFill = document.getElementById("progressFill");
+      const searchInput = document.getElementById("searchInput");
+      const cards = Array.from(document.querySelectorAll(".section-card"));
+      const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
+      const emptySearch = document.getElementById("emptySearch");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const workspace = document.getElementById("workspace");
+      const focusBtn = document.getElementById("focusBtn");
+      const fontUpBtn = document.getElementById("fontUpBtn");
+      const fontDownBtn = document.getElementById("fontDownBtn");
+
+      let activePhase = "all";
+
+      // Scroll progress
+      function updateProgress() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // Scroll spy
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+      );
+      cards.forEach((card) => observer.observe(card));
+
+      // Search & phase filter
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchesPhase = activePhase === "all" || card.dataset.phase === activePhase;
+          const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+          const show = matchesPhase && matchesQuery;
+          card.classList.toggle("hidden", !show);
+          if (show) visible += 1;
+        });
+        emptySearch.style.display = visible === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          filterChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activePhase = chip.dataset.phase;
+          applyFilters();
+        });
+      });
+
+      // Focus mode
+      focusBtn.addEventListener("click", () => {
+        const isFocus = workspace.classList.toggle("focus-mode");
+        focusBtn.classList.toggle("active", isFocus);
+        focusBtn.textContent = isFocus ? "Show Outline" : "Focus Mode";
+      });
+
+      // Font size controls
+      let fontSizeRem = 1.0625;
+      function applyFontSize() {
+        document.documentElement.style.setProperty("--body-size", fontSizeRem + "rem");
+      }
+      fontUpBtn.addEventListener("click", () => {
+        fontSizeRem = Math.min(1.3125, +(fontSizeRem + 0.0625).toFixed(4));
+        applyFontSize();
+      });
+      fontDownBtn.addEventListener("click", () => {
+        fontSizeRem = Math.max(0.9375, +(fontSizeRem - 0.0625).toFixed(4));
+        applyFontSize();
+      });
+
+      // Cycle stepper
+      const cycleBtns = Array.from(document.querySelectorAll(".cycle-btn"));
+      const cycleDetail = document.getElementById("cycleDetail");
+      const cycleCopy = [
+        "<strong>Stage 1 — Personal Effort (00:46:17):</strong> Wealth creation starts with personal effort to develop valuable skills, solve real problems, and understand market needs.",
+        "<strong>Stage 2 — Repeatable Systems (00:47:26):</strong> Effort is organized into standardized, documented workflows so you can serve more people without increasing personal hours proportionally.",
+        "<strong>Stage 3 — Reinvestment &amp; Leverage (00:47:41):</strong> Profits generated by those systems are deliberately reinvested into assets, technology, teams, and organizational structure rather than lifestyle spending.",
+        "<strong>Stage 4 — Cumulative Growth (00:48:01):</strong> Unlike chasing money from scratch every day, each cycle strengthens the machine and builds compounding value beyond individual capacity."
+      ];
+
+      function setCycle(idx) {
+        cycleBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+        cycleDetail.innerHTML = cycleCopy[idx];
+      }
+      cycleBtns.forEach((btn, idx) => btn.addEventListener("click", () => setCycle(idx)));
+      setCycle(0);
+
+      // Self-audit counter
+      const auditBoxes = Array.from(document.querySelectorAll(".audit-box"));
+      const auditScore = document.getElementById("auditScore");
+      const auditStatus = document.getElementById("auditStatus");
+
+      function updateAudit() {
+        const count = auditBoxes.filter((b) => b.checked).length;
+        auditScore.textContent = count + " / " + auditBoxes.length + " Active";
+        if (count === 0) {
+          auditStatus.textContent = "Check items above to evaluate how independently your system operates.";
+        } else if (count <= 2) {
+          auditStatus.textContent = "Early machine stage — prioritize documenting workflows and optimizing efficiency first (Ch. 3 & 5).";
+        } else if (count <= 4) {
+          auditStatus.textContent = "Systemizing nicely — tighten owner independence and recurring customer retention next (Ch. 8–10).";
+        } else {
+          auditStatus.textContent = "Full machine foundation active — keep auditing assumptions and compounding assets (Ch. 9 & 11).";
+        }
+      }
+      auditBoxes.forEach((b) => b.addEventListener("change", updateAudit));
+    })();
+  </script>
+</body>
+</html>
