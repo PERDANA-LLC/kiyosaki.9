@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Don't Chase Money. Build the Machine That Produces It | John D. Rockefeller</title>
+  <title>Exploring Strategies like Cash Out Refinancing for Real Estate Success – Robert Kiyosaki</title>
   <style>
     :root {
       --bg-abyss: #020714;
@@ -70,7 +70,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Topbar */
+    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 3px;
@@ -219,7 +219,7 @@
 
     .hero h1 {
       position: relative;
-      font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+      font-size: clamp(1.78rem, 3.3vw, 2.65rem);
       line-height: 1.18;
       letter-spacing: -0.02em;
       font-weight: 800;
@@ -287,7 +287,7 @@
       margin: 0 auto;
       padding: 0.5rem 1.5rem 4rem;
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
+      grid-template-columns: 275px minmax(0, 1fr);
       gap: 2rem;
       align-items: start;
     }
@@ -301,7 +301,7 @@
       display: none;
     }
 
-    /* Sidebar */
+    /* Sidebar TOC */
     .sidebar {
       position: sticky;
       top: 76px;
@@ -327,7 +327,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.22rem;
     }
 
     .toc-link {
@@ -335,11 +335,11 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.38rem 0.62rem;
+      padding: 0.42rem 0.64rem;
       border-radius: 9px;
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       line-height: 1.32;
       border-left: 2px solid transparent;
       transition: all 0.18s ease;
@@ -556,7 +556,24 @@
       color: #ffffff;
     }
 
-    /* Interactive Tools */
+    /* Interactive Tools & Callout Grids */
+    .chip-strip {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sector-pill {
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(14, 36, 76, 0.82);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: #cfe4ff;
+    }
+
     .tool-panel {
       margin-top: 1.35rem;
       padding: 1.35rem;
@@ -583,107 +600,100 @@
       margin-bottom: 1rem;
     }
 
-    .cycle-tabs {
+    .input-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.6rem;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
       margin-bottom: 1rem;
     }
 
-    .cycle-btn {
-      padding: 0.75rem 0.85rem;
-      border-radius: 12px;
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.52rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 13, 32, 0.92);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent-sky);
+    }
+
+    .result-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(103, 169, 255, 0.14);
+    }
+
+    .res-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .res-val {
+      font-family: var(--font-mono);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.15rem;
+    }
+
+    .res-val.good {
+      color: var(--accent-emerald);
+    }
+
+    .res-val.warn {
+      color: var(--accent-amber);
+    }
+
+    .lens-tabs {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.95rem;
+    }
+
+    .lens-btn {
+      padding: 0.48rem 0.92rem;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: rgba(8, 22, 48, 0.86);
       color: var(--text-muted);
-      text-align: left;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .cycle-btn strong {
-      display: block;
-      font-size: 0.86rem;
+    .lens-btn.active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: rgba(125, 211, 252, 0.52);
       color: #ffffff;
-      margin-bottom: 0.15rem;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
     }
 
-    .cycle-btn span {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent-sky);
-    }
-
-    .cycle-btn.active {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(14, 165, 233, 0.28));
-      border-color: var(--border-bright);
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.18);
-    }
-
-    .cycle-detail {
+    .lens-card {
       padding: 1rem 1.1rem;
       border-radius: 12px;
       background: rgba(4, 13, 32, 0.86);
       border: 1px solid rgba(96, 165, 250, 0.22);
       color: var(--text-body);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       line-height: 1.6;
-    }
-
-    .audit-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .audit-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.7rem;
-      padding: 0.75rem 0.95rem;
-      border-radius: 12px;
-      background: rgba(6, 18, 42, 0.76);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-      transition: border-color 0.18s ease;
-    }
-
-    .audit-item:hover {
-      border-color: var(--border-bright);
-    }
-
-    .audit-item input[type="checkbox"] {
-      margin-top: 0.26rem;
-      accent-color: var(--accent-sky);
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .audit-item span {
-      font-size: 0.91rem;
-      color: var(--text-body);
-    }
-
-    .audit-summary {
-      margin-top: 0.9rem;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      background: rgba(4, 13, 32, 0.86);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      font-size: 0.9rem;
-    }
-
-    .audit-score {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--accent-sky);
     }
 
     .empty-search {
@@ -746,22 +756,22 @@
     <div class="topbar-inner">
       <a href="#top" class="brand">
         <span class="brand-dot"></span>
-        <span>Build the Machine · Playbook</span>
+        <span>Cash-Out Refi &amp; Leverage Guide</span>
       </a>
       <div class="topbar-controls">
         <input
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Filter topics (e.g. leverage, asset, churn)..."
-          aria-label="Filter sections"
+          placeholder="Filter summary (e.g. IRA, debt, cap rate)..."
+          aria-label="Filter document sections"
         />
         <button type="button" class="btn-pill" id="fontDownBtn" title="Decrease text size">A-</button>
         <button type="button" class="btn-pill" id="fontUpBtn" title="Increase text size">A+</button>
         <button type="button" class="btn-pill" id="focusBtn" title="Toggle distraction-free reading">Focus Mode</button>
         <a
           class="btn-pill"
-          href="https://www.youtube.com/watch?v=xHTaEFS2WjY"
+          href="https://www.youtube.com/watch?v=mvHLT0K3Qic"
           target="_blank"
           rel="noopener noreferrer"
         >Watch Source ↗</a>
@@ -772,35 +782,35 @@
   <section class="hero" id="top">
     <div class="hero-card">
       <div class="meta-row">
-        <span class="badge">Business / Entrepreneurship</span>
-        <span class="badge badge-muted">Created Dec 13, 2026</span>
-        <span class="badge badge-muted">14 Chapters · 55-Minute Framework</span>
+        <span class="badge">Business / Finance</span>
+        <span class="badge">TONA</span>
+        <span class="badge badge-muted">Created Oct 9, 2025 · 10 Sections</span>
       </div>
-      <h1>Don't Chase Money. Build the Machine That Produces It | John D. Rockefeller</h1>
+      <h1>Exploring Strategies like Cash Out Refinancing for Real Estate Success – Robert Kiyosaki</h1>
       <p class="hero-subtitle">
-        A structured 14-part guide on moving from time-bound labor to repeatable systems, productive assets, operational leverage, loyal customer relationships, and owner independence.
+        A structured guide to how banking capital flows, why cash-out refinancing raises tax-free capital from growing net operating income, how tax incentives reward government-favored assets, and why trusting the asset requires education and a strong team.
       </p>
 
       <div class="pillar-grid">
         <div class="pillar-box">
-          <div class="pillar-kicker">Part 1 · Ch 1–3</div>
-          <div class="pillar-title">Systems Over Labor</div>
-          <div class="pillar-desc">Separate income from personal hours through documented processes, templates, and repeatable steps.</div>
+          <div class="pillar-kicker">00:00:04 – 00:14:46</div>
+          <div class="pillar-title">System &amp; Housing Demand</div>
+          <div class="pillar-desc">Banks lend out deposits for interest spread; housing scarcity pushes rents up while depreciation lowers taxable income.</div>
         </div>
         <div class="pillar-box">
-          <div class="pillar-kicker">Part 2 · Ch 4–7</div>
-          <div class="pillar-title">Assets &amp; Reinvestment</div>
-          <div class="pillar-desc">Optimize current resources before spending, standardize before leveraging, and compound profits internally.</div>
+          <div class="pillar-kicker">00:17:02 – 00:28:03</div>
+          <div class="pillar-title">Cash-Out Refi &amp; Fixed Debt</div>
+          <div class="pillar-desc">Raise value via rent growth &amp; renovations, refinance tax-free to repay investors, and lock in fixed-rate debt under inflation.</div>
         </div>
         <div class="pillar-box">
-          <div class="pillar-kicker">Part 3 · Ch 8–10</div>
-          <div class="pillar-title">Resilience &amp; Autonomy</div>
-          <div class="pillar-desc">Build repeat customer trust, diversify channels, audit assumptions, and remove the owner bottleneck.</div>
+          <div class="pillar-kicker">00:32:47 – 00:37:38</div>
+          <div class="pillar-title">Tax Code Incentives</div>
+          <div class="pillar-desc">Target housing, energy, jobs, agriculture, and tech; avoid wrapping tax-advantaged deals inside an IRA.</div>
         </div>
         <div class="pillar-box">
-          <div class="pillar-kicker">Part 4 · Ch 11–14</div>
-          <div class="pillar-title">The Compounding Cycle</div>
-          <div class="pillar-desc">Measure progress by assets, repeatability, and efficiency so value keeps producing after initial effort.</div>
+          <div class="pillar-kicker">00:38:55 – 00:49:30</div>
+          <div class="pillar-title">Education, Team &amp; Cash Flow</div>
+          <div class="pillar-desc">Trusting an asset comes from education, a capable team, and valuing deals strictly by cash flow.</div>
         </div>
       </div>
     </div>
@@ -808,351 +818,263 @@
 
   <main class="workspace" id="workspace">
     <aside class="sidebar" aria-label="Document Outline">
-      <div class="sidebar-title">Contents (14 Sections)</div>
+      <div class="sidebar-title">Contents (10 Sections)</div>
       <ul class="toc-list" id="tocList">
-        <li><a class="toc-link active" href="#sec-1"><span>1. Machine Mindset</span><span class="toc-time">00:00</span></a></li>
-        <li><a class="toc-link" href="#sec-2"><span>2. Time-Based Labor</span><span class="toc-time">03:58</span></a></li>
-        <li><a class="toc-link" href="#sec-3"><span>3. Repeatable Systems</span><span class="toc-time">09:26</span></a></li>
-        <li><a class="toc-link" href="#sec-4"><span>4. Assets vs Income</span><span class="toc-time">14:32</span></a></li>
-        <li><a class="toc-link" href="#sec-5"><span>5. Improve Resources</span><span class="toc-time">19:43</span></a></li>
-        <li><a class="toc-link" href="#sec-6"><span>6. Build Leverage</span><span class="toc-time">24:16</span></a></li>
-        <li><a class="toc-link" href="#sec-7"><span>7. Reinvest Operations</span><span class="toc-time">29:18</span></a></li>
-        <li><a class="toc-link" href="#sec-8"><span>8. Customer Relations</span><span class="toc-time">33:35</span></a></li>
-        <li><a class="toc-link" href="#sec-9"><span>9. Adaptable Machine</span><span class="toc-time">37:16</span></a></li>
-        <li><a class="toc-link" href="#sec-10"><span>10. Owner Independence</span><span class="toc-time">41:18</span></a></li>
-        <li><a class="toc-link" href="#sec-11"><span>11. Wealth Cycle</span><span class="toc-time">46:17</span></a></li>
-        <li><a class="toc-link" href="#sec-12"><span>12. Strategic Priorities</span><span class="toc-time">48:15</span></a></li>
-        <li><a class="toc-link" href="#sec-13"><span>13. Evaluate Progress</span><span class="toc-time">49:34</span></a></li>
-        <li><a class="toc-link" href="#sec-14"><span>14. Foundation</span><span class="toc-time">52:56</span></a></li>
+        <li><a class="toc-link active" href="#sec-1"><span>1. Financial System</span><span class="toc-time">00:00</span></a></li>
+        <li><a class="toc-link" href="#sec-2"><span>2. Investment Strategies</span><span class="toc-time">06:19</span></a></li>
+        <li><a class="toc-link" href="#sec-3"><span>3. Housing Challenges</span><span class="toc-time">13:29</span></a></li>
+        <li><a class="toc-link" href="#sec-4"><span>4. Cash-Out Refi &amp; Debt</span><span class="toc-time">17:02</span></a></li>
+        <li><a class="toc-link" href="#sec-5"><span>5. Tax Incentives</span><span class="toc-time">32:47</span></a></li>
+        <li><a class="toc-link" href="#sec-6"><span>6. Investment Pitfalls</span><span class="toc-time">36:59</span></a></li>
+        <li><a class="toc-link" href="#sec-7"><span>7. Assets &amp; Debt Mgmt</span><span class="toc-time">38:55</span></a></li>
+        <li><a class="toc-link" href="#sec-8"><span>8. Education</span><span class="toc-time">45:47</span></a></li>
+        <li><a class="toc-link" href="#sec-9"><span>9. Team Building</span><span class="toc-time">47:38</span></a></li>
+        <li><a class="toc-link" href="#sec-10"><span>10. Cash Flow &amp; Valuation</span><span class="toc-time">49:30</span></a></li>
       </ul>
 
       <div class="sidebar-source">
         <strong>Source Material</strong><br />
-        Video: <a href="https://www.youtube.com/watch?v=xHTaEFS2WjY" target="_blank" rel="noopener noreferrer">YouTube Source ↗</a><br />
-        <span>Created Dec 13, 2026</span>
+        Video: <a href="https://www.youtube.com/watch?v=mvHLT0K3Qic" target="_blank" rel="noopener noreferrer">YouTube Walkthrough ↗</a><br />
+        <span>Created Oct 9, 2025</span>
       </div>
     </aside>
 
     <div class="article-column">
-      <div class="filter-bar" role="group" aria-label="Phase filter">
-        <button type="button" class="filter-chip active" data-phase="all">All Chapters (14)</button>
-        <button type="button" class="filter-chip" data-phase="foundation">1–3 · Mindset &amp; Systems</button>
-        <button type="button" class="filter-chip" data-phase="capital">4–7 · Assets &amp; Leverage</button>
-        <button type="button" class="filter-chip" data-phase="operations">8–10 · Customers &amp; Scale</button>
-        <button type="button" class="filter-chip" data-phase="compounding">11–14 · Cycle &amp; Audit</button>
+      <div class="filter-bar" role="group" aria-label="Filter by theme">
+        <button type="button" class="filter-chip active" data-theme="all">All Sections (10)</button>
+        <button type="button" class="filter-chip" data-theme="system">System &amp; Housing (1–3)</button>
+        <button type="button" class="filter-chip" data-theme="refi">Refi &amp; Taxes (4–6)</button>
+        <button type="button" class="filter-chip" data-theme="execution">Assets, Team &amp; Valuation (7–10)</button>
       </div>
 
       <div class="empty-search" id="emptySearch">
-        No chapters matched your filter or search query. Clear the search box to show all 14 sections.
+        No sections matched your filter or search query. Clear the search box to show all 10 sections.
       </div>
 
       <!-- 1 -->
-      <article class="section-card" id="sec-1" data-phase="foundation">
+      <article class="section-card" id="sec-1" data-theme="system">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">01</span>
-            <h2>The machine mindset</h2>
+            <h2>Financial System Overview</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=0s" target="_blank" rel="noopener noreferrer">▶ 00:00:00</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=4s" target="_blank" rel="noopener noreferrer">▶ 00:00:04</a>
         </div>
         <ul class="point-list">
-          <li>Many people remain in a cycle of chasing money by working harder or seeking new opportunities, only to find that their income stops when their labor ceases <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=0s" target="_blank" rel="noopener noreferrer">00:00:00</a>.</li>
-          <li>A more effective approach involves shifting focus from immediate income to building systems, assets, or products that provide value and generate revenue repeatedly <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=34s" target="_blank" rel="noopener noreferrer">00:00:34</a>.</li>
-          <li>Money is a result of solving problems or satisfying demands; those who focus only on the visible rewards of others often fail to understand the underlying structures that produce that wealth <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=61s" target="_blank" rel="noopener noreferrer">00:01:01</a>.</li>
-          <li>John D. Rockefeller’s success was rooted in his ability to organize an industrial system—encompassing refining, transportation, and resource management—that prioritized efficiency and scale over individual transactions <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=153s" target="_blank" rel="noopener noreferrer">00:02:33</a>.</li>
-          <li>Building a "machine" does not require a massive corporation; it can begin with a small business, a skill, a product, or a process that creates value without requiring the creator to start from zero every day <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=202s" target="_blank" rel="noopener noreferrer">00:03:22</a>.</li>
+          <li>The system is set up for people to make a paycheck, put it in a bank, and have it invested, with bankers, wealth managers, and pension funds taking the money from the masses to invest <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=4s" target="_blank" rel="noopener noreferrer">00:00:04</a>.</li>
+          <li>Banks give debt to individuals, which is actually the individual's money, and charge interest on it, making a profit from the difference between the interest given to the individual and the interest charged to the borrower <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=140s" target="_blank" rel="noopener noreferrer">00:02:20</a>.</li>
+          <li>The entire system is predicated on people putting money into it and financial planners, wealth managers, and money managers finding people to lend it to, with the goal of deploying the money and making a return <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=278s" target="_blank" rel="noopener noreferrer">00:04:38</a>.</li>
         </ul>
       </article>
 
       <!-- 2 -->
-      <article class="section-card" id="sec-2" data-phase="foundation">
+      <article class="section-card" id="sec-2" data-theme="system">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">02</span>
-            <h2>Transitioning from time-based labor</h2>
+            <h2>Investment Strategies</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=238s" target="_blank" rel="noopener noreferrer">▶ 00:03:58</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=379s" target="_blank" rel="noopener noreferrer">▶ 00:06:19</a>
         </div>
         <ul class="point-list">
-          <li>Relying solely on selling personal time is a common starting point for developing skills and capital, but it becomes a limitation because income remains directly tied to hours worked <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=267s" target="_blank" rel="noopener noreferrer">00:04:27</a>.</li>
-          <li>While a skilled professional can increase their income by becoming faster or more experienced, they eventually hit a ceiling where they cannot increase output without sacrificing their health or personal life <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=324s" target="_blank" rel="noopener noreferrer">00:05:24</a>.</li>
-          <li>A more sustainable model involves documenting processes, creating templates, and building systems that allow a business to operate through structure rather than individual effort alone <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=371s" target="_blank" rel="noopener noreferrer">00:06:11</a>.</li>
-          <li>The goal is to gradually separate income from personal hours by asking whether tasks can be standardized, delegated, automated, or transformed into products that serve multiple customers <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=501s" target="_blank" rel="noopener noreferrer">00:08:21</a>.</li>
-          <li>While personal improvement is necessary, long-term financial change requires shifting focus from becoming a better worker to becoming a better builder of systems <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=544s" target="_blank" rel="noopener noreferrer">00:09:04</a>.</li>
+          <li>To be successful, one needs to learn how to borrow money, raise capital, and invest it in assets such as real estate, using strategies like <strong>depreciation</strong> to minimize taxes <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=379s" target="_blank" rel="noopener noreferrer">00:06:19</a>.</li>
+          <li>The government needs housing and provides incentives like depreciation to encourage private investment in real estate, which can lead to significant cash flow and tax benefits <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=602s" target="_blank" rel="noopener noreferrer">00:10:02</a>.</li>
         </ul>
       </article>
 
       <!-- 3 -->
-      <article class="section-card" id="sec-3" data-phase="foundation">
+      <article class="section-card" id="sec-3" data-theme="system">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">03</span>
-            <h2>Building Repeatable Systems</h2>
+            <h2>Housing Market Challenges</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=566s" target="_blank" rel="noopener noreferrer">▶ 00:09:26</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=809s" target="_blank" rel="noopener noreferrer">▶ 00:13:29</a>
         </div>
         <ul class="point-list">
-          <li>A business becomes more valuable and scalable when it implements systems—reliable sequences of actions—to solve problems consistently without reinventing processes <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=566s" target="_blank" rel="noopener noreferrer">00:09:26</a>.</li>
-          <li>Relying on memory or manual intervention creates confusion and limits growth as activity increases, whereas standardized systems allow for efficiency, error prevention, and coordination <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=624s" target="_blank" rel="noopener noreferrer">00:10:24</a>.</li>
-          <li>Effective systems are often invisible to the customer, focusing on checklists, documentation, and automated workflows that ensure reliability and build trust <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=726s" target="_blank" rel="noopener noreferrer">00:12:06</a>.</li>
-          <li>By documenting frequent tasks and creating repeatable processes, business owners reduce their personal dependence on daily operations and free up time for strategic decision-making <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=803s" target="_blank" rel="noopener noreferrer">00:13:23</a>.</li>
+          <li>High land costs, supply chain issues, construction costs, and rent, along with scarcity, are driving up housing prices and rents, creating a massive affordability issue <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=809s" target="_blank" rel="noopener noreferrer">00:13:29</a>.</li>
+          <li>The need for housing is significant, and buying and holding properties can generate cash flow and allow for tax deferral if held for a long time, with depreciation providing a way to reduce taxable income <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=886s" target="_blank" rel="noopener noreferrer">00:14:46</a>.</li>
         </ul>
       </article>
 
       <!-- 4 -->
-      <article class="section-card" id="sec-4" data-phase="capital">
+      <article class="section-card" id="sec-4" data-theme="refi">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">04</span>
-            <h2>Creating Assets Versus Income</h2>
+            <h2>Real Estate Investment Techniques</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=872s" target="_blank" rel="noopener noreferrer">▶ 00:14:32</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=1022s" target="_blank" rel="noopener noreferrer">▶ 00:17:02</a>
         </div>
         <ul class="point-list">
-          <li>Income is money earned from activity, while an asset is something owned or controlled that has the potential to produce future value <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=872s" target="_blank" rel="noopener noreferrer">00:14:32</a>.</li>
-          <li>Many individuals fall into a cycle of increasing their spending alongside their income, remaining financially fragile because they never build assets that function independently of their labor <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=920s" target="_blank" rel="noopener noreferrer">00:15:20</a>.</li>
-          <li>Building wealth involves reinvesting profits into the business—such as improving equipment, developing systems, and training staff—to increase the organization's productive capacity rather than consuming all earnings <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=977s" target="_blank" rel="noopener noreferrer">00:16:17</a>.</li>
-          <li>Not all potential assets are guaranteed to succeed; owners must evaluate what they build based on its ability to generate returns, its maintenance costs, and the conditions required for its success <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1100s" target="_blank" rel="noopener noreferrer">00:18:20</a>.</li>
-          <li>Shifting focus from immediate income to asset creation changes decision-making, prioritizing investments that strengthen future positioning over purchases that provide only temporary satisfaction <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1137s" target="_blank" rel="noopener noreferrer">00:18:57</a>.</li>
+          <li><strong>Cash-out refinancing</strong> can be a strategy for investors, allowing them to increase the value of a property through rent growth and renovations, and then refinance to pay back investors and potentially gain extra cash, as seen in the example of a <strong>$199 million building</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=1022s" target="_blank" rel="noopener noreferrer">00:17:02</a>.</li>
+          <li>Investors can raise capital by using debt, and the money borrowed can be <strong>tax-free</strong>, but it must be paid back, and this strategy can be used to grow net operating income <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=1508s" target="_blank" rel="noopener noreferrer">00:25:08</a>.</li>
+          <li>Using debt to finance investments, such as real estate, can provide tax benefits, and <strong>fixed-rate debt</strong> is preferable, especially with high inflation rates <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=1683s" target="_blank" rel="noopener noreferrer">00:28:03</a>.</li>
         </ul>
+
+        <!-- Interactive Cash-Out Refi Concept Calculator -->
+        <div class="tool-panel" aria-label="Cash-Out Refinance NOI Illustration">
+          <div class="tool-title">
+            <span>Cash-Out Refinance &amp; NOI Illustration</span>
+            <span class="badge badge-muted">00:17:02 &amp; 00:49:30 Concept</span>
+          </div>
+          <p class="tool-desc">
+            Illustrates how growing Net Operating Income (NOI) through rent growth and renovations lifts property value under a market cap rate to support refinancing and repaying initial capital.
+          </p>
+          <div class="input-grid">
+            <div class="field">
+              <label for="origCost">Initial Basis + Rehab ($)</label>
+              <input type="number" id="origCost" value="1000000" step="50000" min="100000" />
+            </div>
+            <div class="field">
+              <label for="stabilizedNoi">Stabilized Annual NOI ($)</label>
+              <input type="number" id="stabilizedNoi" value="91000" step="5000" min="10000" />
+            </div>
+            <div class="field">
+              <label for="capRate">Market Cap Rate (%)</label>
+              <input type="number" id="capRate" value="6.5" step="0.25" min="3" max="15" />
+            </div>
+            <div class="field">
+              <label for="refiLtv">Refinance LTV (%)</label>
+              <input type="number" id="refiLtv" value="75" step="5" min="50" max="85" />
+            </div>
+          </div>
+          <div class="result-strip">
+            <div>
+              <div class="res-label">Implied Property Value (NOI ÷ Cap)</div>
+              <div class="res-val" id="refiVal">$1,400,000</div>
+            </div>
+            <div>
+              <div class="res-label">New Refinance Loan</div>
+              <div class="res-val" id="refiLoan">$1,050,000</div>
+            </div>
+            <div>
+              <div class="res-label">Proceeds Above Initial Basis</div>
+              <div class="res-val good" id="refiSurplus">+$50,000</div>
+            </div>
+            <div>
+              <div class="res-label">Equity Retained in Asset</div>
+              <div class="res-val" id="refiEquity">$350,000</div>
+            </div>
+          </div>
+        </div>
       </article>
 
       <!-- 5 -->
-      <article class="section-card" id="sec-5" data-phase="capital">
+      <article class="section-card" id="sec-5" data-theme="refi">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">05</span>
-            <h2>Improve existing resources</h2>
+            <h2>Tax Incentives and Strategies</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1183s" target="_blank" rel="noopener noreferrer">▶ 00:19:43</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=1967s" target="_blank" rel="noopener noreferrer">▶ 00:32:47</a>
         </div>
         <ul class="point-list">
-          <li>Before increasing business spending, entrepreneurs should evaluate the efficiency of their current resources rather than assuming that more capital automatically yields better results <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1183s" target="_blank" rel="noopener noreferrer">00:19:43</a>.</li>
-          <li>A business may suffer from an efficiency problem rather than a resource problem, meaning that analyzing processes—such as customer follow-ups, product profitability, and delivery times—can increase returns without requiring additional investment <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1211s" target="_blank" rel="noopener noreferrer">00:20:11</a>.</li>
-          <li>Financial health is distinct from sales volume; understanding operating expenses, inventory costs, and cash flow is essential to ensure that every dollar spent serves a clear purpose, such as improving operations or reducing risk <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1314s" target="_blank" rel="noopener noreferrer">00:21:54</a>.</li>
-          <li>Once a business machine is optimized and reliable, an owner can scale its size with greater confidence and long-term advantage <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1437s" target="_blank" rel="noopener noreferrer">00:23:57</a>.</li>
+          <li>The tax law is designed to incentivize certain activities, such as <strong>job creation, housing, energy, agriculture, and technology</strong>, and individuals can choose to take advantage of these incentives by understanding the tax law <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=1967s" target="_blank" rel="noopener noreferrer">00:32:47</a>.</li>
+          <li>The rich do not need to cheat on their taxes because they have access to incentives and can use debt and other strategies to minimize their tax liability, and it is often the self-employed and contractors who engage in tax evasion <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2020s" target="_blank" rel="noopener noreferrer">00:33:40</a>.</li>
+          <li>Understanding the tax law and using strategies such as borrowing and investing in real estate can help individuals reduce their tax liability and increase their wealth, as demonstrated by examples such as Trump's use of debt to roll over income from <em>The Apprentice</em> into real estate and receive a <strong>$70 million refund</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2077s" target="_blank" rel="noopener noreferrer">00:34:37</a>.</li>
         </ul>
+        <div class="chip-strip" aria-label="Tax-incentivized sectors mentioned">
+          <span class="sector-pill">Job Creation</span>
+          <span class="sector-pill">Housing</span>
+          <span class="sector-pill">Energy</span>
+          <span class="sector-pill">Agriculture</span>
+          <span class="sector-pill">Technology</span>
+        </div>
       </article>
 
       <!-- 6 -->
-      <article class="section-card" id="sec-6" data-phase="capital">
+      <article class="section-card" id="sec-6" data-theme="refi">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">06</span>
-            <h2>Build leverage</h2>
+            <h2>Investment Pitfalls</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1456s" target="_blank" rel="noopener noreferrer">▶ 00:24:16</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2219s" target="_blank" rel="noopener noreferrer">▶ 00:36:59</a>
         </div>
         <ul class="point-list">
-          <li>Because individual effort and time are finite, growth eventually hits a ceiling unless an owner utilizes leverage—such as systems, technology, or teams—to produce results beyond personal capacity <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1456s" target="_blank" rel="noopener noreferrer">00:24:16</a>.</li>
-          <li>True leverage requires first clarifying and standardizing a process before attempting to multiply it; automating or hiring for a broken process only accelerates existing problems <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1570s" target="_blank" rel="noopener noreferrer">00:26:10</a>.</li>
-          <li>By creating templates, procedures, and reusable assets, an owner can transition from performing every task manually to designing and managing the systems that perform those tasks <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1604s" target="_blank" rel="noopener noreferrer">00:26:44</a>.</li>
-          <li>Knowledge and experience should be documented and turned into repeatable processes, allowing the organization to compound its efficiency and enabling the owner to focus on strategic growth <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1691s" target="_blank" rel="noopener noreferrer">00:28:11</a>.</li>
+          <li>Investing through an <strong>IRA</strong> can be unwise as it may turn a non-taxable event into a taxable one, losing tax benefits <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2219s" target="_blank" rel="noopener noreferrer">00:36:59</a>.</li>
+          <li>Putting money back into a business can be a good strategy as it allows for deductions, and investing in government-favored investments like real estate can result in <strong>zero tax</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2258s" target="_blank" rel="noopener noreferrer">00:37:38</a>.</li>
         </ul>
       </article>
 
       <!-- 7 -->
-      <article class="section-card" id="sec-7" data-phase="capital">
+      <article class="section-card" id="sec-7" data-theme="execution">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">07</span>
-            <h2>Reinvesting in Business Operations</h2>
+            <h2>Assets and Debt Management</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1758s" target="_blank" rel="noopener noreferrer">▶ 00:29:18</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2335s" target="_blank" rel="noopener noreferrer">▶ 00:38:55</a>
         </div>
         <ul class="point-list">
-          <li>Business owners should prioritize reinvesting profits into their operations rather than immediately increasing personal spending or lifestyle <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1758s" target="_blank" rel="noopener noreferrer">00:29:18</a>.</li>
-          <li>Withdrawing excessive profits prevents a business from building reserves, upgrading equipment, or developing the capacity to handle difficult periods and new opportunities <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1827s" target="_blank" rel="noopener noreferrer">00:30:27</a>.</li>
-          <li>Intelligent reinvestment involves a deliberate allocation of funds toward training, improved operations, debt reduction, or cash reserves, rather than indiscriminate spending <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1911s" target="_blank" rel="noopener noreferrer">00:31:51</a>.</li>
-          <li>The goal of reinvestment is to create a compounding cycle where the business becomes more efficient and capable of generating greater value over time <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=1895s" target="_blank" rel="noopener noreferrer">00:31:35</a>.</li>
+          <li>The key difference between an expense and an asset is that an <strong>expense produces income once</strong>, while an <strong>asset produces income over and over</strong>, and debt can be used to increase returns if the asset is trusted <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2335s" target="_blank" rel="noopener noreferrer">00:38:55</a>.</li>
+          <li>Trusting the asset is crucial, and if one trusts the asset, they no longer have to worry about the debt, as seen in Greg's and Kenny's approaches to business and real estate <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2487s" target="_blank" rel="noopener noreferrer">00:41:27</a>.</li>
         </ul>
       </article>
 
       <!-- 8 -->
-      <article class="section-card" id="sec-8" data-phase="operations">
+      <article class="section-card" id="sec-8" data-theme="execution">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">08</span>
-            <h2>Developing Sustainable Customer Relationships</h2>
+            <h2>Importance of Education</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2015s" target="_blank" rel="noopener noreferrer">▶ 00:33:35</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2747s" target="_blank" rel="noopener noreferrer">▶ 00:45:47</a>
         </div>
         <ul class="point-list">
-          <li>Relying solely on acquiring new customers creates a high-pressure environment where revenue is vulnerable to fluctuations in marketing effectiveness <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2015s" target="_blank" rel="noopener noreferrer">00:33:35</a>.</li>
-          <li>Businesses should transition from a one-time sales model to a system that fosters repeat purchases and long-term loyalty <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2052s" target="_blank" rel="noopener noreferrer">00:34:12</a>.</li>
-          <li>A customer-focused system includes gathering feedback, resolving complaints, remembering preferences, and providing ongoing value rather than treating the initial sale as the end of the relationship <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2129s" target="_blank" rel="noopener noreferrer">00:35:29</a>.</li>
-          <li>Building trust through a positive customer experience reduces uncertainty, encourages recommendations, and creates a more sustainable and profitable foundation than constant customer acquisition <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2163s" target="_blank" rel="noopener noreferrer">00:36:03</a>.</li>
+          <li><strong>Education is essential</strong> to making informed decisions and trusting assets, and spending money on education can be a wise investment <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2747s" target="_blank" rel="noopener noreferrer">00:45:47</a>.</li>
         </ul>
       </article>
 
       <!-- 9 -->
-      <article class="section-card" id="sec-9" data-phase="operations">
+      <article class="section-card" id="sec-9" data-theme="execution">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">09</span>
-            <h2>Maintaining an Adaptable Business Machine</h2>
+            <h2>Team Building for Success</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2236s" target="_blank" rel="noopener noreferrer">▶ 00:37:16</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2858s" target="_blank" rel="noopener noreferrer">▶ 00:47:38</a>
         </div>
         <ul class="point-list">
-          <li>Business systems must remain adaptable because market conditions, technology, customer expectations, and costs are subject to constant change <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2236s" target="_blank" rel="noopener noreferrer">00:37:16</a>.</li>
-          <li>Relying solely on past methods creates vulnerability, as businesses that fail to evolve when their strategies become outdated risk losing their competitive advantage <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2267s" target="_blank" rel="noopener noreferrer">00:37:47</a>.</li>
-          <li>A resilient system reduces dependency on single sources of revenue or traffic by diversifying channels, such as maintaining customer databases, partnerships, and organic traffic <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2345s" target="_blank" rel="noopener noreferrer">00:39:05</a>.</li>
-          <li>Business owners should regularly audit their assumptions, costs, and processes, treating the company like an engine that requires maintenance, upgrades, and the removal of obsolete parts rather than a total replacement <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2377s" target="_blank" rel="noopener noreferrer">00:39:37</a>.</li>
-          <li>The goal is to maintain the core value of the business while evolving methods, avoiding the extremes of chasing every trend or clinging rigidly to the past <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2413s" target="_blank" rel="noopener noreferrer">00:40:13</a>.</li>
+          <li>The primary difference between successful and unsuccessful individuals is <strong>having a team</strong>, with the ability to create systems and maintain control while delegating tasks <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2858s" target="_blank" rel="noopener noreferrer">00:47:38</a>.</li>
+          <li>Having a team is crucial for growth, and without one, individuals will always remain small, and finding the right team members can be challenging, with some partners coming from bad experiences <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2914s" target="_blank" rel="noopener noreferrer">00:48:34</a>.</li>
         </ul>
       </article>
 
       <!-- 10 -->
-      <article class="section-card" id="sec-10" data-phase="operations">
+      <article class="section-card" id="sec-10" data-theme="execution">
         <div class="section-header">
           <div class="section-heading-wrap">
             <span class="step-num">10</span>
-            <h2>Building for Operational Independence</h2>
+            <h2>Cash Flow and Valuation</h2>
           </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2478s" target="_blank" rel="noopener noreferrer">▶ 00:41:18</a>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2970s" target="_blank" rel="noopener noreferrer">▶ 00:49:30</a>
         </div>
         <ul class="point-list">
-          <li>True business ownership involves transitioning from a role where the owner performs every task to building a system that functions without their constant, direct intervention <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2478s" target="_blank" rel="noopener noreferrer">00:41:18</a>.</li>
-          <li>Entrepreneurs who act as the sole manager, accountant, and problem-solver create a bottleneck that prevents them from focusing on strategic planning and growth <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2547s" target="_blank" rel="noopener noreferrer">00:42:27</a>.</li>
-          <li>To achieve independence, owners must document procedures, define responsibilities, establish decision-making limits, and train employees to handle common issues <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2593s" target="_blank" rel="noopener noreferrer">00:43:13</a>.</li>
-          <li>An effective organization integrates people, systems, and information so that the business remains resilient and functional even if individual employees leave or specific problems arise <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2649s" target="_blank" rel="noopener noreferrer">00:44:09</a>.</li>
-          <li>By delegating operational tasks, owners gain strategic time to focus on the future, though this requires a deep initial understanding of the business to ensure systems are built and managed correctly <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2690s" target="_blank" rel="noopener noreferrer">00:44:50</a>.</li>
-        </ul>
-      </article>
-
-      <!-- 11 -->
-      <article class="section-card" id="sec-11" data-phase="compounding">
-        <div class="section-header">
-          <div class="section-heading-wrap">
-            <span class="step-num">11</span>
-            <h2>The Cycle of Wealth Creation</h2>
-          </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2777s" target="_blank" rel="noopener noreferrer">▶ 00:46:17</a>
-        </div>
-        <ul class="point-list">
-          <li>Wealth creation is a continuous cycle that begins with personal effort to develop skills, solve problems, and understand market needs <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2777s" target="_blank" rel="noopener noreferrer">00:46:17</a>.</li>
-          <li>This effort is organized into repeatable systems that allow for serving more people without a proportional increase in personal workload <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2846s" target="_blank" rel="noopener noreferrer">00:47:26</a>.</li>
-          <li>Income generated from these systems is reinvested into assets, leverage, and organizational development, which in turn produces more value and strengthens the system <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2861s" target="_blank" rel="noopener noreferrer">00:47:41</a>.</li>
-          <li>Unlike chasing money, which requires constant searching, building a "machine" allows for cumulative growth based on previous efforts <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2881s" target="_blank" rel="noopener noreferrer">00:48:01</a>.</li>
+          <li><strong>Cash flow is the key to success</strong>, with every investment valued based on it, whether it's a business, stock market, or real estate, using metrics such as <strong>multiples, PE ratio, or cap rate</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=mvHLT0K3Qic&t=2970s" target="_blank" rel="noopener noreferrer">00:49:30</a>.</li>
         </ul>
 
-        <div class="tool-panel" aria-label="Interactive Wealth Creation Flywheel">
+        <div class="tool-panel" aria-label="Valuation Metrics by Asset Class">
           <div class="tool-title">
-            <span>The 4-Stage Wealth Creation Cycle</span>
-            <span class="badge badge-muted">00:46:17 – 00:48:01</span>
+            <span>How Cash Flow Drives Valuation Across Asset Classes</span>
+            <span class="badge badge-muted">00:49:30 Framework</span>
           </div>
-          <p class="tool-desc">Click each stage to trace how individual effort compounds into an independent wealth-producing machine.</p>
-          <div class="cycle-tabs">
-            <button type="button" class="cycle-btn active" data-step="0">
-              <span>Stage 01</span>
-              <strong>Personal Effort</strong>
-            </button>
-            <button type="button" class="cycle-btn" data-step="1">
-              <span>Stage 02</span>
-              <strong>Repeatable Systems</strong>
-            </button>
-            <button type="button" class="cycle-btn" data-step="2">
-              <span>Stage 03</span>
-              <strong>Reinvest &amp; Leverage</strong>
-            </button>
-            <button type="button" class="cycle-btn" data-step="3">
-              <span>Stage 04</span>
-              <strong>Cumulative Growth</strong>
-            </button>
+          <p class="tool-desc">Switch between the three asset classes mentioned in Section 10 to inspect how cash flow anchors their valuation metric.</p>
+          <div class="lens-tabs" role="tablist">
+            <button type="button" class="lens-btn active" data-lens="re">Real Estate (Cap Rate)</button>
+            <button type="button" class="lens-btn" data-lens="biz">Businesses (Multiples)</button>
+            <button type="button" class="lens-btn" data-lens="stocks">Stock Market (PE Ratio)</button>
           </div>
-          <div class="cycle-detail" id="cycleDetail"></div>
+          <div class="lens-card" id="lensCard"></div>
         </div>
-      </article>
-
-      <!-- 12 -->
-      <article class="section-card" id="sec-12" data-phase="compounding">
-        <div class="section-header">
-          <div class="section-heading-wrap">
-            <span class="step-num">12</span>
-            <h2>Shifting Strategic Priorities</h2>
-          </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2895s" target="_blank" rel="noopener noreferrer">▶ 00:48:15</a>
-        </div>
-        <ul class="point-list">
-          <li>Building a productive system requires changing how resources are used and asking different questions, such as focusing on what can be built today to produce value tomorrow <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2895s" target="_blank" rel="noopener noreferrer">00:48:15</a>.</li>
-          <li>Decisions should prioritize improving processes, enhancing customer experiences, owning productive assets, and systemizing activities rather than performing them manually <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2921s" target="_blank" rel="noopener noreferrer">00:48:41</a>.</li>
-          <li>These shifts in perspective change how progress is measured and ultimately alter the structure of a business <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2961s" target="_blank" rel="noopener noreferrer">00:49:21</a>.</li>
-        </ul>
-      </article>
-
-      <!-- 13 -->
-      <article class="section-card" id="sec-13" data-phase="compounding">
-        <div class="section-header">
-          <div class="section-heading-wrap">
-            <span class="step-num">13</span>
-            <h2>Evaluating Personal and Business Progress</h2>
-          </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2974s" target="_blank" rel="noopener noreferrer">▶ 00:49:34</a>
-        </div>
-        <ul class="point-list">
-          <li>Individuals working for others should assess whether they are developing valuable skills, understanding industry mechanics, and building financial stability <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=2981s" target="_blank" rel="noopener noreferrer">00:49:41</a>.</li>
-          <li>Business owners should evaluate if their operations are becoming more organized, repeatable, and less dependent on the owner's constant attention <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3013s" target="_blank" rel="noopener noreferrer">00:50:13</a>.</li>
-          <li>Wealth building should be measured by the accumulation of assets, skills, and systems rather than just current income levels <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3042s" target="_blank" rel="noopener noreferrer">00:50:42</a>.</li>
-          <li>Progress is better tracked by improvements in efficiency, process quality, and the ability to reuse assets rather than comparing current results to others <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3094s" target="_blank" rel="noopener noreferrer">00:51:34</a>.</li>
-        </ul>
-
-        <div class="tool-panel" aria-label="Machine Readiness Self-Audit">
-          <div class="tool-title">
-            <span>Machine Readiness Self-Audit</span>
-            <span class="badge badge-muted">Derived from Ch. 5–13</span>
-          </div>
-          <p class="tool-desc">Check the operational principles already active in your career or business.</p>
-          <div class="audit-list">
-            <label class="audit-item">
-              <input type="checkbox" class="audit-box" />
-              <span>Frequent tasks are documented in checklists, templates, or SOPs rather than kept in memory (Ch. 3).</span>
-            </label>
-            <label class="audit-item">
-              <input type="checkbox" class="audit-box" />
-              <span>Current workflows and unit profitability are optimized before adding new capital or headcount (Ch. 5–6).</span>
-            </label>
-            <label class="audit-item">
-              <input type="checkbox" class="audit-box" />
-              <span>Profits are deliberately reinvested into systems, training, reserves, or assets instead of lifestyle creep (Ch. 4 &amp; 7).</span>
-            </label>
-            <label class="audit-item">
-              <input type="checkbox" class="audit-box" />
-              <span>Revenue relies on repeat customer trust and diversified channels rather than one-off marketing spikes (Ch. 8–9).</span>
-            </label>
-            <label class="audit-item">
-              <input type="checkbox" class="audit-box" />
-              <span>Responsibilities and decision limits are clear enough that operations run without daily owner bottlenecks (Ch. 10 &amp; 13).</span>
-            </label>
-          </div>
-          <div class="audit-summary">
-            <span id="auditStatus">Check items above to evaluate how independently your system operates.</span>
-            <span class="audit-score" id="auditScore">0 / 5 Active</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 14 -->
-      <article class="section-card" id="sec-14" data-phase="compounding">
-        <div class="section-header">
-          <div class="section-heading-wrap">
-            <span class="step-num">14</span>
-            <h2>Developing the Foundation</h2>
-          </div>
-          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3176s" target="_blank" rel="noopener noreferrer">▶ 00:52:56</a>
-        </div>
-        <ul class="point-list">
-          <li>Many people focus on chasing immediate results like salaries or trends, while few examine the underlying source of income or whether a business can operate independently <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3181s" target="_blank" rel="noopener noreferrer">00:53:01</a>.</li>
-          <li>Developing a machine involves creating processes that attract customers, systems that deliver value, and structures that protect resources <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3278s" target="_blank" rel="noopener noreferrer">00:54:38</a>.</li>
-          <li>The ultimate goal is to create value that continues to exist after the original work is finished, allowing for growth that exceeds the capacity of a single individual <a class="inline-ts" href="https://www.youtube.com/watch?v=xHTaEFS2WjY&t=3305s" target="_blank" rel="noopener noreferrer">00:55:05</a>.</li>
-        </ul>
       </article>
     </div>
   </main>
 
   <footer>
-    <span>Based directly on <em>"Don't Chase Money. Build the Machine That Produces It | John D. Rockefeller"</em> (Created Dec 13, 2026)</span>
-    <a href="https://www.youtube.com/watch?v=xHTaEFS2WjY" target="_blank" rel="noopener noreferrer">Original YouTube Video ↗</a>
+    <span>Based directly on <em>"Exploring Strategies like Cash Out Refinancing for Real Estate Success   Robert Kiyosaki"</em> (Created Oct 9, 2025)</span>
+    <a href="https://www.youtube.com/watch?v=mvHLT0K3Qic" target="_blank" rel="noopener noreferrer">Original YouTube Video ↗</a>
   </footer>
 
   <script>
@@ -1168,7 +1090,7 @@
       const fontUpBtn = document.getElementById("fontUpBtn");
       const fontDownBtn = document.getElementById("fontDownBtn");
 
-      let activePhase = "all";
+      let activeTheme = "all";
 
       // Scroll progress
       function updateProgress() {
@@ -1195,14 +1117,14 @@
       );
       cards.forEach((card) => observer.observe(card));
 
-      // Search & phase filter
+      // Filter & Search
       function applyFilters() {
         const q = searchInput.value.trim().toLowerCase();
         let visible = 0;
         cards.forEach((card) => {
-          const matchesPhase = activePhase === "all" || card.dataset.phase === activePhase;
+          const matchesTheme = activeTheme === "all" || card.dataset.theme === activeTheme;
           const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
-          const show = matchesPhase && matchesQuery;
+          const show = matchesTheme && matchesQuery;
           card.classList.toggle("hidden", !show);
           if (show) visible += 1;
         });
@@ -1214,7 +1136,7 @@
         chip.addEventListener("click", () => {
           filterChips.forEach((c) => c.classList.remove("active"));
           chip.classList.add("active");
-          activePhase = chip.dataset.phase;
+          activeTheme = chip.dataset.theme;
           applyFilters();
         });
       });
@@ -1240,42 +1162,59 @@
         applyFontSize();
       });
 
-      // Cycle stepper
-      const cycleBtns = Array.from(document.querySelectorAll(".cycle-btn"));
-      const cycleDetail = document.getElementById("cycleDetail");
-      const cycleCopy = [
-        "<strong>Stage 1 — Personal Effort (00:46:17):</strong> Wealth creation starts with personal effort to develop valuable skills, solve real problems, and understand market needs.",
-        "<strong>Stage 2 — Repeatable Systems (00:47:26):</strong> Effort is organized into standardized, documented workflows so you can serve more people without increasing personal hours proportionally.",
-        "<strong>Stage 3 — Reinvestment &amp; Leverage (00:47:41):</strong> Profits generated by those systems are deliberately reinvested into assets, technology, teams, and organizational structure rather than lifestyle spending.",
-        "<strong>Stage 4 — Cumulative Growth (00:48:01):</strong> Unlike chasing money from scratch every day, each cycle strengthens the machine and builds compounding value beyond individual capacity."
-      ];
+      // Cash-Out Refi Illustration
+      const origCost = document.getElementById("origCost");
+      const stabilizedNoi = document.getElementById("stabilizedNoi");
+      const capRate = document.getElementById("capRate");
+      const refiLtv = document.getElementById("refiLtv");
 
-      function setCycle(idx) {
-        cycleBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
-        cycleDetail.innerHTML = cycleCopy[idx];
+      const refiVal = document.getElementById("refiVal");
+      const refiLoan = document.getElementById("refiLoan");
+      const refiSurplus = document.getElementById("refiSurplus");
+      const refiEquity = document.getElementById("refiEquity");
+
+      function fmtUSD(n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
       }
-      cycleBtns.forEach((btn, idx) => btn.addEventListener("click", () => setCycle(idx)));
-      setCycle(0);
 
-      // Self-audit counter
-      const auditBoxes = Array.from(document.querySelectorAll(".audit-box"));
-      const auditScore = document.getElementById("auditScore");
-      const auditStatus = document.getElementById("auditStatus");
+      function updateRefi() {
+        const cost = Math.max(0, Number(origCost.value) || 0);
+        const noi = Math.max(0, Number(stabilizedNoi.value) || 0);
+        const cap = Math.max(0.5, Number(capRate.value) || 6.5) / 100;
+        const ltv = Math.min(95, Math.max(10, Number(refiLtv.value) || 75)) / 100;
 
-      function updateAudit() {
-        const count = auditBoxes.filter((b) => b.checked).length;
-        auditScore.textContent = count + " / " + auditBoxes.length + " Active";
-        if (count === 0) {
-          auditStatus.textContent = "Check items above to evaluate how independently your system operates.";
-        } else if (count <= 2) {
-          auditStatus.textContent = "Early machine stage — prioritize documenting workflows and optimizing efficiency first (Ch. 3 & 5).";
-        } else if (count <= 4) {
-          auditStatus.textContent = "Systemizing nicely — tighten owner independence and recurring customer retention next (Ch. 8–10).";
-        } else {
-          auditStatus.textContent = "Full machine foundation active — keep auditing assumptions and compounding assets (Ch. 9 & 11).";
-        }
+        const impliedValue = noi / cap;
+        const loanAmt = impliedValue * ltv;
+        const surplus = loanAmt - cost;
+        const equity = impliedValue - loanAmt;
+
+        refiVal.textContent = fmtUSD(impliedValue);
+        refiLoan.textContent = fmtUSD(loanAmt);
+        refiSurplus.textContent = (surplus >= 0 ? "+" : "-") + fmtUSD(Math.abs(surplus));
+        refiSurplus.className = "res-val " + (surplus >= 0 ? "good" : "warn");
+        refiEquity.textContent = fmtUSD(equity);
       }
-      auditBoxes.forEach((b) => b.addEventListener("change", updateAudit));
+
+      [origCost, stabilizedNoi, capRate, refiLtv].forEach((el) =>
+        el.addEventListener("input", updateRefi)
+      );
+      updateRefi();
+
+      // Asset Class Lens Switcher
+      const lensBtns = Array.from(document.querySelectorAll(".lens-btn"));
+      const lensCard = document.getElementById("lensCard");
+      const lensCopy = {
+        re: "<strong>Real Estate — Cap Rate (00:49:30):</strong> Properties are valued from Net Operating Income (NOI ÷ Cap Rate). Increasing rents and renovating raises NOI, which raises property value and enables a tax-free cash-out refinance.",
+        biz: "<strong>Operating Businesses — Cash-Flow Multiples (00:49:30):</strong> Private businesses are valued as a multiple of recurring cash flow. Reinvesting profits into systems, team delegation, and repeatable assets compounds both cash flow and exit value.",
+        stocks: "<strong>Stock Market — PE Ratio (00:49:30):</strong> Public equities trade on price relative to earnings. Across stocks, real estate, and private businesses alike, sustainable cash flow remains the underlying anchor of valuation."
+      };
+
+      function setLens(key) {
+        lensBtns.forEach((b) => b.classList.toggle("active", b.dataset.lens === key));
+        lensCard.innerHTML = lensCopy[key];
+      }
+      lensBtns.forEach((btn) => btn.addEventListener("click", () => setLens(btn.dataset.lens)));
+      setLens("re");
     })();
   </script>
 </body>
